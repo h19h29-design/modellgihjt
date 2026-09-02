@@ -1,8 +1,8 @@
 interface:
   display_name: modellgihjt
-  short_description: Approve project-specific model routing before work
-  default_prompt: Use $modellgihjt to inspect this project and propose model routing
-    for my approval.
+  short_description: Route work to Daybreak when available, with approval
+  default_prompt: Use $modellgihjt to inspect this project, prefer Daybreak Blue when
+    available and appropriate, and propose model routing for my approval.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
