@@ -1,0 +1,4 @@
+# Local connection metadata, machine paths and backups never belong in commits.
+muse.local.json
+*.backup-*
+__pycache__/

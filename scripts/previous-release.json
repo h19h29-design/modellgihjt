@@ -1,0 +1,15 @@
+{
+  "commit": "9a519aa45a9ee95a6769fa1dff9225eb041308ad",
+  "sha256": {
+    "README.ko.md": "f0b199f5884e9308f3dd6f6639458e6c97ba7adaf953b4d3ecdeb3c468e35151",
+    "README.md": "35ffd9c76184ac5e87de761d91098436ef077cb0fca97aad42ccc8b7c6903743",
+    "SKILL.md": "aa97a089859a74b73eb2a4e02ec038a230308b80e764f4bf894af7e1839e7b74",
+    "agents/openai.yaml": "db18aa25e6ad8172d137b55a27837d527eabc7abe6176564f37f24cdc5e86f7d",
+    "assets/architecture-bilingual.svg": "f0d1beee9dba46f374040a614985d91aba636d1746657adf70810f89a5505ab0",
+    "assets/icon.svg": "e9301497fa98ef56aaca7ede0857b9a18dc06c34040f0679c609a6bf49b1d38b",
+    "references/astra.md": "6c8ec0eec75659d2aa75fad89f5afa23ad94d7577437cda8b140d6ff359f54bd",
+    "references/luna-reserve.md": "81a138bf21907d107fe288bd4169d0e6dc8706c31291fc0a0170be83382e7492",
+    "tests/check_policy.py": "4bef36949b80a6b22d77d4be2f48c1572ea776482210ecfbfc95b4305706dc17",
+    "tests/routing-cases.md": "7a345e6d6d6e12a96d72d2d38167a38b1f9949e22599dbf48e01607fe6febb1f"
+  }
+}

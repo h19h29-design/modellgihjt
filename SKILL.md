@@ -1,6 +1,6 @@
 ---
 name: modellgihjt
-description: Use when model choice has material value for delegation, quota conservation, consequential risk, repeated reasoning failures, or an explicit model-routing request. Not for ordinary coding merely because multiple phases or subagents exist.
+description: Use when model choice has material value for delegation, quota conservation, consequential risk, repeated reasoning failures, or an explicit model-routing or Muse/OpenCode delegation request. Not for ordinary coding merely because multiple phases or subagents exist.
 ---
 
 # modellgihjt
@@ -57,11 +57,19 @@ plan-only work, retain that requested gate. No universal approval ritual applies
 | `gpt-5.6-sol` | Prefer over available Daybreak only for a concrete task-specific advantage. |
 | `gpt-5.6-luna` | Efficient candidate for clear, bounded implementation, tests, and documentation. Use `max` when supported; do not copy this preference to other models. |
 | `gpt-reserve` | Prefer for trivial, reversible, low-risk work when routing has net value; at reliable weekly quota <=20%, extend to simple low-risk work. Read [Reserve guidance](references/luna-reserve.md) when considering it. |
+| Muse Spark 1.3 via OpenCode CLI | External worker for substantial independent public/synthetic implementation, tests or review. Follow [Muse execution](references/muse.md) when selected; not a Codex model alias. |
 | `gpt-5.6-terra` | Minimize, not ban. Use only for an explicit task-specific request or a measured advantage approved by the user. Never an automatic fallback. |
 
 These are preferences, not a universal hierarchy or a substitute for the host's
 authorized model list. Omit unavailable candidates, including Daybreak, without
 asking the user to enable them. Preserve adequate quality when conserving quota.
+
+## Muse readiness
+
+The bridge is `scripts/muse.mjs`; `scripts/setup.mjs` verifies a real synthetic
+response before installing its local connection and Codex instruction block.
+Read the Muse guide only when delegation is useful. Without a configured,
+available connection, continue with Codex; never pretend the external model ran.
 
 ## Execution and permission boundaries
 

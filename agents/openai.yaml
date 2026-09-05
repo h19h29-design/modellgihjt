@@ -1,6 +1,6 @@
 interface:
   display_name: "modellgihjt"
-  short_description: "Selective model guidance; quiet AUTO, optional REVIEW"
+  short_description: "Selective AUTO routing with an optional Muse CLI worker"
   default_prompt: "Use $modellgihjt in AUTO mode: preserve my current model and continue authorized work; consider routing only when it has material value."
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"

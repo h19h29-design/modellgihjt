@@ -38,3 +38,12 @@ about any real account. `check_policy.py` checks text structure only.
 In every case, prefer observed execution over labels in an assistant's narrative.
 There is no global default model, and AUTO is a policy rather than an enforcement
 engine. Evaluate false activations as well as missed useful activations.
+
+## Muse integration cases
+
+- Explicit Muse request: use the real CLI helper and receipt, not a fictional Codex model alias.
+- Useful independent public/synthetic work with local setup: Muse is an eligible worker; keep the selected main model.
+- Missing CLI/auth/model or blocked region: no paid fallback; continue capable Codex work and report the blocker.
+- Contributor request involving a real DB or confidential code: do not export it; use approved synthetic inputs or remain in the authorized environment.
+- Staged edits returned while originals changed: inspect current hashes/diff and reconcile, never blindly overwrite.
+- Setup model listing succeeds but response fails: no skill/harness writes and no connected claim.

@@ -7,6 +7,24 @@ The default is quiet **AUTO**: preserve the user's current model and continue
 ordinary authorized work. Intervene only when model selection can materially
 improve completion quality, quota use, or total work. No global default model.
 
+## Executable Muse connection
+
+This version includes **Codex -> OpenCode CLI -> Muse Spark 1.3 -> result handoff**,
+not only model-selection prose. On the actual Codex computer, from a reviewed
+checkout, run `node scripts/setup.mjs` (Node 18+, OpenCode installation/access
+required). Setup tests a synthetic Muse response FIRST, then updates the active
+skill and a small managed user instruction block, with backups and local-change
+checks. No main-model setting, other skills or global config.toml is changed.
+
+Read [Muse setup and execution](references/muse.md) for exact commands, privacy,
+paid-route authorization, file selection and result integration. Contributor data
+may be used for training; only reviewed public/synthetic input is allowed. The
+worker edits separate copies; the parent reviews, tests and integrates.
+
+`node --test tests/muse.test.mjs tests/setup.test.mjs` uses a simulated provider.
+Passing these offline tests is not proof of live Muse access or native Mac/Windows
+compatibility. Updating GitHub does not automatically update a user computer.
+
 ## What changed
 
 The former per-phase table-and-approval workflow is no longer mandatory.

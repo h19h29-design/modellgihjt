@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+const moduleURL = new URL('../scripts/setup.mjs', import.meta.url);
+test('setup verifies the live call before installing or modifying instructions', async () => {
+  assert.ok(fs.existsSync(moduleURL), 'connection-first installer is missing');
+  const {setup} = await import(moduleURL);
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'muse-setup-test-'));
+  const binary=path.join(root,'fake.mjs'), target=path.join(root,'skill'), agents=path.join(root,'AGENTS.md');
+  fs.writeFileSync(agents,'Keep my existing project rules.\n');
+  fs.writeFileSync(binary,"console.log('model unavailable')");
+  await assert.rejects(setup({opencode:binary,target,agentsFile:agents}),/connection/i);
+  assert.equal(fs.existsSync(target),false);
+  assert.equal(fs.readFileSync(agents,'utf8'),'Keep my existing project rules.\n');
+  fs.writeFileSync(binary,`if(process.argv.includes('models')) console.log('opencode/muse-spark-1.3-contributor-free'); else {for await(const c of process.stdin){} console.log(JSON.stringify({type:'text',part:{text:'MUSE_SMOKE_OK'}})); console.log(JSON.stringify({type:'step_finish',part:{reason:'stop'}}));}`);
+  const first=await setup({opencode:binary,target,agentsFile:agents});
+  assert.equal(first.ok,true);assert.ok(fs.existsSync(path.join(target,'muse.local.json')));
+  const text=fs.readFileSync(agents,'utf8');assert.match(text,/Keep my existing project rules/);
+  const second=await setup({opencode:binary,target,agentsFile:agents});
+  assert.equal(second.ok,true);
+  assert.equal(fs.readFileSync(agents,'utf8').split('<!-- modellgihjt:muse:start -->').length,2);
+  fs.appendFileSync(path.join(target,'SKILL.md'),'\nmy local customization\n');
+  await assert.rejects(setup({opencode:binary,target,agentsFile:agents}),/Local modification/);
+  fs.rmSync(first.smokeRunDir,{recursive:true,force:true});fs.rmSync(second.smokeRunDir,{recursive:true,force:true});
+  fs.rmSync(root,{recursive:true,force:true});
+});
