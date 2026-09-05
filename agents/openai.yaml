@@ -1,14 +1,13 @@
 interface:
-  display_name: modellgihjt
-  short_description: Route work to Daybreak when available, with approval
-  default_prompt: Use $modellgihjt to inspect this project, prefer Daybreak Blue when
-    available and appropriate, and propose model routing for my approval.
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
+  display_name: "modellgihjt"
+  short_description: "Route available models per phase, including Astra"
+  default_prompt: "Use $modellgihjt to compare available models, including Astra, per phase and propose an efficient route with no global default for my approval."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
 policy:
   products:
-  - chatgpt
-  - codex
-  - api
-  - atlas
+    - "chatgpt"
+    - "codex"
+    - "api"
+    - "atlas"
   allow_implicit_invocation: true

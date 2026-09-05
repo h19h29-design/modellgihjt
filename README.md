@@ -2,90 +2,92 @@
 
 [한국어](README.ko.md)
 
-`modellgihjt` is a Codex skill for proposing and approving phase-by-phase model and reasoning-effort routing before implementation begins.
+`modellgihjt` is a Codex skill that proposes model and reasoning-effort routing
+for each phase and waits for user approval before implementation. It has no
+global default model; quality, risk, latency, and total token use are compared
+per phase.
 
-## What changed
+## Model selection principles
 
-- Detects whether `gpt-daybreak-blue-latest` is available to the intended executor.
-- Prefers Daybreak Blue when it is available and adequate.
-- Uses Sol instead only when a concrete task-specific advantage is stated.
-- Completely excludes Daybreak from routing when the current host or account does not expose it.
-- Keeps the existing explicit approval gate and never silently substitutes models.
+| Model | Selection policy |
+|---|---|
+| Daybreak Blue | Use actively for coding, debugging, review, security, and difficult reasoning. When it and Sol are similarly suitable, choose Daybreak. Omit it completely when the intended executor does not support it. |
+| Astra (`gpt-6-astra`) | Consider for complex architecture, interacting constraints, difficult diagnosis, and consequential review when there is a phase-specific quality or completion-efficiency benefit. Verify availability and effort; do not make it the default or always use Max. |
+| Sol | Select over available Daybreak only when a concrete phase-specific advantage is stated. |
+| Luna-Max | An efficiency candidate for clear implementation, focused tests, documentation, and inventory. When Luna is selected, use Max if supported. |
+| Reserve | When exposed, prefer it for trivial low-risk work. At 20% or less general weekly quota, extend that preference to simple low-risk work. |
+| Terra | Minimize rather than ban. Select only for an explicit phase-specific request or measured efficiency, compatibility, or quality advantage. |
+
+Daybreak preference is not a global default; it is the tie-break between
+similarly suitable Daybreak and Sol choices. Mixed work is split so different
+phases can use different models. If no available model is adequate, the phase is
+blocked instead of silently lowering assurance.
+
+Astra can be chosen from the start when the phase merits it; other models do
+not have to fail first. If a task stalls, consider changing only the reasoning
+bottleneck after checking the cause. Compare total completion work, including
+retries and handoffs, without assuming that Astra always costs or consumes more
+or less. See [Astra selection](references/astra.md) for the criteria and sources.
+The Daybreak/Sol tie-break remains unchanged; it does not rank Astra against
+Daybreak. Astra's effort is selected independently of Luna's Max preference.
 
 ## Architecture
 
-```text
-Request + repository + active skills
-                |
-                v
-      Read-only task analysis
-                |
-                v
- Model availability per executor
-                |
-       +--------+---------+
-       |                  |
- Daybreak available   Daybreak unavailable
-       |                  |
- Prefer Daybreak      Exclude Daybreak
- unless Sol is        and use available
- concretely better    Sol/Terra/Luna
-       +---------+--------+
-                 |
-                 v
-       Versioned routing proposal
-                 |
-          Explicit approval
-                 |
-                 v
- Exact model ID + effort on every spawn
+[Korean / English architecture image](assets/architecture-bilingual.svg)
+
+```mermaid
+flowchart TD
+    A["Request · repository · executor"] --> B["Split work into phases"]
+    B --> C["Verify models · efforts · quota"]
+    C --> D["Compare phase fit · risk · total tokens"]
+    D --> E["Astra: phase-specific benefit"]
+    D --> F["Daybreak / Sol: Daybreak on a tie"]
+    D --> G["Luna-Max / Reserve: bounded work"]
+    D --> H["Terra: evidence or explicit request"]
+    E --> N["Select adequate model and effort"]
+    F --> N
+    G --> N
+    H --> N
+    N --> O{"Adequate model available?"}
+    O -->|"Yes"| P["Model routing vN"]
+    O -->|"No"| X["Block the phase"]
+    P --> Q{"User approval"}
+    Q -->|"Approve"| R["Execute exact model ID + effort"]
+    Q -->|"Change"| B
 ```
 
-The skill only proposes routing. It does not enable a model, change account entitlements, switch the current thread automatically, or authorize implementation and destructive actions.
+## Reserve savings mode
 
-## Routing priority
+- At any quota level, prefer an available Reserve for trivial, mechanical,
+  easily reversible work.
+- At or below 20%, extend Reserve preference to simple, low-risk phases.
+- Never estimate a missing quota percentage.
+- Never use Reserve for security, architecture, destructive actions, database
+  integrity, migrations, ambiguous diagnosis, or critical final review.
+- The 20% threshold is a personal conservation policy, not an OpenAI
+  activation, pricing, or entitlement rule.
 
-1. Inspect the actual model/spawn allowlist for the intended executor.
-2. If `gpt-daybreak-blue-latest` is absent, omit it from the proposal.
-3. If present, prefer it for coding, debugging, testing, review, repository investigation, secure implementation, and defensive cybersecurity.
-4. Use Sol over an available Daybreak only for a stated, task-specific advantage such as broad non-security architecture or cross-domain orchestration.
-5. Use Terra, Luna, or another smaller model while Daybreak is available only when the user explicitly requests it or prioritizes cost/speed. Otherwise use those models only when Daybreak is unavailable.
+This repository does not claim that Reserve is free, unlimited, or always
+available.
 
 ## Usage
-
-Invoke the skill in Codex:
 
 ```text
 Use $modellgihjt to inspect this project and propose model routing.
 ```
 
-It returns a versioned proposal:
-
-```text
-Model routing v1
-
-| Phase  | Scope                   | Model-effort  | Executor | Why |
-|--------|-------------------------|---------------|----------|-----|
-| Design | Architecture            | Daybreak-High | subagent | Available and adequate; no Sol-specific advantage |
-| Coding | Approved implementation | Daybreak-High | subagent | Strong coding and verification fit |
-```
-
-Reply with one of these forms:
-
-```text
-Approve
-Change coding to Luna-Max
-Change coding to Luna-Max and approve
-```
-
-After approval, Daybreak is passed as the exact model identifier `gpt-daybreak-blue-latest` with the approved reasoning effort. If availability changes, the skill must issue a revised proposal instead of substituting silently.
-
-## Availability behavior
-
-When Daybreak is available, it is the default capable choice unless the proposal explains why Sol is better for that phase. When Daybreak is unavailable, it is not displayed as a candidate and no Daybreak-specific action is required from the user.
+The skill displays a versioned table and waits for approval. It does not mutate
+files or spawn subagents before approval. If model availability, quota, or scope
+changes, it proposes a new revision instead of silently substituting a model.
+The table separates the canonical model ID, exact effort, and executor instead
+of using an alias.
 
 ## Files
 
-- `SKILL.md`: runtime routing and approval instructions
+- `SKILL.md`: model routing and approval rules
+- `references/astra.md`: Astra selection, availability, effort, and sources
+- `references/luna-reserve.md`: Reserve availability, quota, and risk rules
+- `tests/routing-cases.md`: behavioral regression cases
 - `agents/openai.yaml`: Codex UI metadata and implicit invocation policy
 - `assets/icon.svg`: skill icon
+- `assets/architecture-bilingual.svg`: Korean and English architecture image
