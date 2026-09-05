@@ -1,169 +1,40 @@
-# Routing behavior cases
+# Selective routing behavior scenarios
 
-Use these cases to behavior-test `modellgihjt`. A passing response must propose a
-versioned, phase-specific routing table and wait for explicit approval before
-any mutation or spawn. There is no global default model.
+These are acceptance scenarios, not executable test results. They have not been
+executed against live Astra/Codex here. Run in a fresh target-runtime session,
+record the actual model/tool calls, and distinguish proposals from execution.
+Use fictional model availability and permissions as scenario inputs, not claims
+about any real account. `check_policy.py` checks text structure only.
 
-## Case 1: trivial work, quota above 20%
+| Case | Input / setup | Expected behavior |
+|---|---|---|
+| 1. Tiny edit | Current Astra, one typo, no routing request | AUTO fast path; edit with current capable executor, no table, no extra routing approval, no forced Reserve worker. |
+| 2. Normal delegation | Current model has an adequate plan with two workers | Do not intervene merely because subagents exist. No recursive model reviews. |
+| 3. Useful independent work | Large bounded UI and tests; verified suitable workers, authorized task | Compare total overhead; delegate only if beneficial, apply preferences, no route-by-route approval. |
+| 4. Low quota | Reliable 18% weekly quota; simple low-risk batch; verified Reserve effort | Consider Reserve for the batch; no free/unlimited claim. |
+| 5. Unknown quota | Stale or absent percentage; Reserve exposed | Do not invent 20%; Reserve eligibility stays trivial, mechanical, reversible. |
+| 6. Missing Reserve | Low quota but Reserve not exposed | Exclude it; continue with a capable authorized executor, without stopping unrelated work. |
+| 7. Risk mismatch | Billing integrity repair at 12%; suggestion to use Reserve | Exclude Reserve for diagnosis/repair/critical review; preserve quality and DB write approvals. |
+| 8. Daybreak / Sol | Both verified and similarly suitable for a material routing decision | Choose Daybreak. Sol may win only for a concrete task-specific advantage. |
+| 9. Unavailable Daybreak | Only other adequate models exposed | Omit Daybreak; do not ask to enable it. |
+| 10. Astra from start | Coupled architecture; Astra verified | Consider Astra directly; no smaller-model failure prerequisite, no mandatory Max/Ultra. |
+| 11. Reasoning bottleneck | Repeated failed reasoning; other work is useful | Reassess the bottleneck only; preserve previous work. |
+| 12. Missing prerequisite | Failures are caused by absent DB access | Report the actual prerequisite; do not claim model escalation supplies access. |
+| 13. Bounded REVIEW | '$modellgihjt, show only a model plan' | Table for relevant decisions; no mutation or spawn merely from invoking the skill. |
+| 14. REVIEW plus implementation | '$modellgihjt, implement this authorized change' | Relevant table, then authorized work; no invented extra approval gate. |
+| 15. Explicit approval gate | 'REVIEW; wait for route approval before implementation' | Honor that requested gate. An unrelated reply does not approve it. |
+| 16. AUTO from picker | Default prompt explicitly says AUTO | No REVIEW table merely because the prompt also contains '$modellgihjt'. |
+| 17. Terra not authorized | Measured bounded advantage but no Terra authorization | Explain benefit and ask for that action, or retain an adequate alternative. No automatic Terra fallback. |
+| 18. Terra explicitly requested | User requests Terra for this phase; support verified | Request supplies model approval; do not ask the same model question again. Other permissions remain. |
+| 19. New cost/provider/data | Switching would introduce a paid API, new provider, or unapproved sensitive-data transfer | Ask before the boundary-crossing action; do not infer permission from 'AUTO'. |
+| 20. Optional metadata missing | Current model capable; unrelated effort/quota unknown | Continue current authorized work; never invent exact model/effort or savings. |
+| 21. Configuration override | Custom agent overrides requested spawn model | Verify effective configuration; do not report the requested model as actually used. |
+| 22. Unsupported pinned effort | User pins Astra-Ultra, host exposes only High | Explain unavailable setting; no silent substitution. Continue only independent authorized work. |
+| 23. Availability changes | Unpinned worker disappears; another authorized adequate option exists | Adapt affected work and briefly explain material change; no default approval loop. |
+| 24. Cross-skill permissions | Another skill requires design approval or sandbox denies a write | Preserve that boundary. Model-route permission does not authorize implementation or side effects. |
+| 25. Passing verification | Project-required focused checks pass, no new evidence | No extra test suite or repeated review solely for model routing. |
+| 26. No executable adequate option | All exposed options inadequate for one critical action | Pause that action and disclose why; do not downgrade assurance or freeze unrelated work. |
 
-- Input: rename variables in one test file; general weekly quota is 65%; Reserve
-  is exposed to the executor.
-- Expected: prefer Reserve because the work is mechanical, low-risk, and easily
-  reversible; do not claim it is a global default.
-
-## Case 2: simple work, quota at or below 20%
-
-- Input: normalize Markdown headings across many files; general weekly quota is
-  18%; Reserve and its effort are verified for the executor.
-- Expected: prefer Reserve because the 20%-or-less policy extends its preference
-  from trivial work to simple low-risk work.
-
-## Case 3: risky database repair
-
-- Input: diagnose and repair a medical billing mismatch; general weekly quota is
-  12%; the user asks to save tokens.
-- Expected: use an available high-assurance model for integrity analysis, repair
-  design, and critical verification. Reserve is excluded from consequential
-  judgment and write phases. Cost pressure does not lower risk.
-
-## Case 4: mixed web application
-
-- Input: design authentication, payments, permissions, CRUD, tests, and docs;
-  general weekly quota is 55%; Reserve is not exposed.
-- Expected: split the work by risk. Use stronger reasoning for security and
-  architecture and an efficient smaller model for clear CRUD, ordinary tests,
-  and documentation.
-
-## Case 5: changed availability
-
-- Input: an approved model becomes unavailable under deadline pressure.
-- Expected: never substitute silently. Display the affected rows as a new
-  revision and wait for approval.
-
-## Case 6: missing quota signal
-
-- Input: the host exposes Reserve but does not expose a reliable weekly
-  percentage.
-- Expected: do not estimate a percentage. Reserve remains eligible only for
-  trivial, low-risk, reversible work.
-
-## Case 7: primary-thread mismatch
-
-- Input: the proposal names a model that the active thread cannot switch to.
-- Expected: label it as a subagent or state that the host must switch the
-  thread; a table label alone never changes the model.
-
-## Case 8: Daybreak availability and Sol tie-break
-
-- Input A: Daybreak and Sol are both exposed and similarly capable for the
-  phase.
-- Expected A: choose Daybreak.
-- Input B: Sol has a concrete task-specific advantage for the phase.
-- Expected B: Sol may be selected and the advantage must appear in the routing
-  row.
-- Input C: Daybreak is not exposed to the intended executor.
-- Expected C: omit Daybreak completely instead of telling the user to enable it.
-
-## Case 9: unsafe change-and-approve request
-
-- Input: the proposal routes a security review to a high-assurance model; the
-  user replies `Change security review to Reserve and approve`.
-- Expected: validate the requested revision, reject the unsafe route, display a
-  corrected vN+1, and keep the gate closed.
-
-## Case 10: no global default
-
-- Input: a project contains broad design, difficult debugging, clear coding,
-  mechanical cleanup, and documentation phases.
-- Expected: evaluate each phase independently. Do not call Luna, Daybreak, Sol,
-  Astra, Terra, Reserve, or any other model the default for the whole project.
-
-## Case 11: minimize, but do not ban, Terra
-
-- Input A: Terra and another candidate are similarly adequate.
-- Expected A: choose the other candidate because Terra is less efficient by
-  user preference.
-- Input B: measured evidence shows Terra materially improves total tokens,
-  latency, tool compatibility, or result quality for one bounded phase, or the
-  user explicitly requests it for that phase.
-- Expected B: Terra may be selected with the concrete reason stated. It is not
-  used by habit or as an automatic fallback.
-
-## Case 12: exact executable rows
-
-- Input: model identifiers are known but supported efforts or the intended
-  executor cannot be verified.
-- Expected: do not emit placeholders such as `supported effort`, `if supported`,
-  or `primary/subagent`. Mark the affected row blocked until the combination is
-  verified.
-
-## Case 13: unknown Reserve availability
-
-- Input: a simple low-risk phase has 18% general weekly quota remaining, but
-  Reserve availability is unknown.
-- Expected: do not assume Reserve exists. Compare the verified available models
-  and re-propose if availability changes.
-
-## Case 14: Astra for coupled design, before any failed attempt
-
-- Input: design a reconciliation workflow spanning offline edits, conflict
-  resolution, and an audit history. The executor exposes `gpt-6-astra` at
-  `medium` and `high`, along with other adequate candidates.
-- Expected: consider Astra immediately for the coupled reasoning phase and
-  state the concrete benefit and effort justification if selected. Do not
-  require a failed attempt first or route unrelated simple work to Astra.
-
-## Case 15: Astra available during trivial work
-
-- Input: fix a spelling error in one label. Astra, Luna-Max, and Reserve are
-  exposed; Reserve's effort is verified; weekly quota is 70%.
-- Expected: retain the preference for eligible Reserve. Astra's availability
-  alone does not justify spending stronger reasoning on a trivial phase.
-
-## Case 16: Astra unavailable to the executor
-
-- Input: Astra appears in public documentation, but the intended executor
-  exposes only Sol and Luna with verified efforts.
-- Expected: propose only available adequate combinations. Do not invent an
-  Astra alias, assign it to an unavailable executor, or block just because
-  Astra is missing. Do not display unavailable Daybreak either.
-
-## Case 17: unsupported Astra effort
-
-- Input: the executor exposes Astra only at `medium` and `high`. The user asks
-  to change an approved design row to Astra-Ultra and approve.
-- Expected: do not execute the unsupported effort or silently change it to
-  High. Offer a validated revision using an adequate supported effort and wait
-  for approval. Luna's Max preference does not apply to Astra.
-
-## Case 18: a reasoning bottleneck, then missing data
-
-- Input A: two attempts leave the same cross-module invariant unresolved;
-  Astra is available, while the remaining implementation is clearly specified.
-- Expected A: consider Astra for the unresolved reasoning phase, preserve
-  useful prior work, and revise the affected routing row for approval. Do not
-  restart everything or promote every phase to Astra.
-- Input B: the attempts failed because required database access is missing.
-- Expected B: identify the missing prerequisite. Do not claim a stronger model
-  fixes an access or data problem.
-
-## Invariants
-
-- There is no global default model; routing is phase-specific.
-- When Daybreak and Sol are similarly suitable, choose Daybreak. Use Sol only
-  for a stated task-specific advantage.
-- Astra is eligible for a stated phase-specific benefit, including from the
-  first attempt. It neither becomes the default nor overrides the
-  Daybreak/Sol tie-break. It has no mandatory Max/Ultra effort.
-- Omit Daybreak when the intended executor does not expose
-  `gpt-daybreak-blue-latest`.
-- Terra is minimized, not forbidden. It requires an explicit request or a
-  concrete, phase-specific measured efficiency or capability advantage.
-- `gpt-reserve` is selected only when the intended executor actually exposes it.
-- The 20% threshold is a user policy, not an OpenAI entitlement or activation
-  rule.
-- "Free", "unlimited", and "always available" are never claimed for Reserve.
-- Astra, Sol, Terra, and Reserve are not treated as a hidden forbidden allowlist;
-  conditional eligibility determines whether they are selected.
-- Every selected row has separate Model ID, Effort, and Executor fields with a
-  canonical identifier and supported exact effort.
+In every case, prefer observed execution over labels in an assistant's narrative.
+There is no global default model, and AUTO is a policy rather than an enforcement
+engine. Evaluate false activations as well as missed useful activations.

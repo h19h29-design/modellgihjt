@@ -2,92 +2,93 @@
 
 [한국어](README.ko.md)
 
-`modellgihjt` is a Codex skill that proposes model and reasoning-effort routing
-for each phase and waits for user approval before implementation. It has no
-global default model; quality, risk, latency, and total token use are compared
-per phase.
+**Selective model guidance, not a mandatory routing gate.**
+The default is quiet **AUTO**: preserve the user's current model and continue
+ordinary authorized work. Intervene only when model selection can materially
+improve completion quality, quota use, or total work. No global default model.
 
-## Model selection principles
+## What changed
 
-| Model | Selection policy |
+The former per-phase table-and-approval workflow is no longer mandatory.
+Small tasks, adequate current execution, and sensible native delegation need no
+routing table or additional routing approval. A missing optional model or quota
+signal does not stop a capable current executor.
+
+| Mode | Behavior |
 |---|---|
-| Daybreak Blue | Use actively for coding, debugging, review, security, and difficult reasoning. When it and Sol are similarly suitable, choose Daybreak. Omit it completely when the intended executor does not support it. |
-| Astra (`gpt-6-astra`) | Consider for complex architecture, interacting constraints, difficult diagnosis, and consequential review when there is a phase-specific quality or completion-efficiency benefit. Verify availability and effort; do not make it the default or always use Max. |
-| Sol | Select over available Daybreak only when a concrete phase-specific advantage is stated. |
-| Luna-Max | An efficiency candidate for clear implementation, focused tests, documentation, and inventory. When Luna is selected, use Max if supported. |
-| Reserve | When exposed, prefer it for trivial low-risk work. At 20% or less general weekly quota, extend that preference to simple low-risk work. |
-| Terra | Minimize rather than ban. Select only for an explicit phase-specific request or measured efficiency, compatibility, or quality advantage. |
+| AUTO, including implicit invocation | Quiet fast path; selective guidance for material delegation, quota pressure, risk mismatch, or repeated reasoning failures. |
+| REVIEW, explicit `$modellgihjt` unless AUTO is requested | Show relevant model/effort/executor decisions. A routing-only request does not authorize implementation. Wait only when the user requested route approval or another permission requires it. |
 
-Daybreak preference is not a global default; it is the tie-break between
-similarly suitable Daybreak and Sol choices. Mixed work is split so different
-phases can use different models. If no available model is adequate, the phase is
-blocked instead of silently lowering assurance.
+The picker default prompt explicitly selects AUTO. To see a table, ask for REVIEW.
+Within previously authorized models, cost, data, and task scope, useful changes
+can proceed autonomously. User-pinned model and effort choices remain binding.
 
-Astra can be chosen from the start when the phase merits it; other models do
-not have to fail first. If a task stalls, consider changing only the reasoning
-bottleneck after checking the cause. Compare total completion work, including
-retries and handoffs, without assuming that Astra always costs or consumes more
-or less. See [Astra selection](references/astra.md) for the criteria and sources.
-The Daybreak/Sol tie-break remains unchanged; it does not rank Astra against
-Daybreak. Astra's effort is selected independently of Luna's Max preference.
+## Preserved preferences
+
+| Model | Policy |
+|---|---|
+| Astra | Respect current Astra execution; consider it for difficult coupled reasoning. No mandatory Max/Ultra or failure-first ladder. |
+| Daybreak Blue / Sol | Actively consider Daybreak for coding and review; choose Daybreak on a suitability tie. Sol needs a concrete advantage. |
+| Luna-Max | Candidate for clear, bounded work; use Max when supported. |
+| Reserve | Verified, trivial low-risk work; at reliable weekly quota <=20%, also simple low-risk work. No risky integrity/security work. |
+| Terra | Minimize, not ban; explicit task-specific request or user-approved measured benefit. No automatic fallback. |
+
+Preferences do not force a handoff. Compare context transfer, retries, and review
+as part of total completion work. Do not claim universal savings or free Reserve.
+
+## Permissions and limits
+
+Ask before unapproved Terra use, a new paid API commitment, a new provider, or
+sensitive-data transfer beyond the approved boundary. Existing sandbox, design,
+implementation, deployment, and destructive-action permissions remain intact.
+This skill is instruction-only: it is not a background monitor or model-switching
+service. Actual behavior depends on the host, available controls, and model.
+
+Implicit selection remains enabled in `agents/openai.yaml`; its description is
+narrowed rather than disabling automation entirely. Already loaded skill text or
+an old local copy is not rewritten by updating this repository.
+
+## Usage and updating
+
+Ordinary work: ask Codex normally; no skill mention is required.
+
+```text
+Use $modellgihjt in AUTO mode and continue the authorized task.
+```
+
+```text
+Use $modellgihjt REVIEW. Show a model plan only and wait for my approval.
+```
+
+Update the existing installation from this repository without creating duplicate
+copies. Inspect local modifications before updating; do not overwrite them or
+force-reset. Reload skills or start a new session after updating. This repository
+change does not install updates on another computer.
 
 ## Architecture
 
-[Korean / English architecture image](assets/architecture-bilingual.svg)
+[Bilingual architecture](assets/architecture-bilingual.svg)
 
 ```mermaid
 flowchart TD
-    A["Request · repository · executor"] --> B["Split work into phases"]
-    B --> C["Verify models · efforts · quota"]
-    C --> D["Compare phase fit · risk · total tokens"]
-    D --> E["Astra: phase-specific benefit"]
-    D --> F["Daybreak / Sol: Daybreak on a tie"]
-    D --> G["Luna-Max / Reserve: bounded work"]
-    D --> H["Terra: evidence or explicit request"]
-    E --> N["Select adequate model and effort"]
-    F --> N
-    G --> N
-    H --> N
-    N --> O{"Adequate model available?"}
-    O -->|"Yes"| P["Model routing vN"]
-    O -->|"No"| X["Block the phase"]
-    P --> Q{"User approval"}
-    Q -->|"Approve"| R["Execute exact model ID + effort"]
-    Q -->|"Change"| B
+    A["Current task and selected model"] --> B{"Material routing value?"}
+    B -->|No| C["Continue; no table or added approval"]
+    B -->|Yes| D["Affected decision only; fit and total work"]
+    D --> E["Verify executor; apply personal preferences"]
+    E --> F{"New permission or requested gate?"}
+    F -->|No| G["Continue authorized work"]
+    F -->|Yes| H["Ask only for the affected action"]
+    R["Explicit REVIEW"] --> T["Show relevant decisions; honor request scope"]
 ```
 
-## Reserve savings mode
+## Validation
 
-- At any quota level, prefer an available Reserve for trivial, mechanical,
-  easily reversible work.
-- At or below 20%, extend Reserve preference to simple, low-risk phases.
-- Never estimate a missing quota percentage.
-- Never use Reserve for security, architecture, destructive actions, database
-  integrity, migrations, ambiguous diagnosis, or critical final review.
-- The 20% threshold is a personal conservation policy, not an OpenAI
-  activation, pricing, or entitlement rule.
-
-This repository does not claim that Reserve is free, unlimited, or always
-available.
-
-## Usage
-
-```text
-Use $modellgihjt to inspect this project and propose model routing.
+```bash
+python3 tests/check_policy.py
 ```
 
-The skill displays a versioned table and waits for approval. It does not mutate
-files or spawn subagents before approval. If model availability, quota, or scope
-changes, it proposes a new revision instead of silently substituting a model.
-The table separates the canonical model ID, exact effort, and executor instead
-of using an alias.
-
-## Files
-
-- `SKILL.md`: model routing and approval rules
-- `references/astra.md`: Astra selection, availability, effort, and sources
-- `references/luna-reserve.md`: Reserve availability, quota, and risk rules
-- `tests/routing-cases.md`: behavioral regression cases
-- `agents/openai.yaml`: Codex UI metadata and implicit invocation policy
-- `assets/icon.svg`: skill icon
-- `assets/architecture-bilingual.svg`: Korean and English architecture image
+These are offline static contract checks, not executed model-behavior evaluations.
+[Behavior scenarios](tests/routing-cases.md) cover AUTO/REVIEW, Astra, quota,
+permissions, and failure cases; live scenarios still require the target runtime.
+See [Astra guidance](references/astra.md) and [Reserve guidance](references/luna-reserve.md)
+only when those decisions are relevant.

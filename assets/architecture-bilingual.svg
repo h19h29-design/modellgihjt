@@ -1,97 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1430" viewBox="0 0 1280 1430" role="img" aria-labelledby="title desc">
-  <title id="title">modellgihjt 모델 라우팅 아키텍처 · Astra 포함</title>
-  <desc id="desc">No default model. Split work into phases, verify executor support, compare Astra, Daybreak, Sol, Luna, Reserve and Terra by phase, then approve an exact executable route.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1120" viewBox="0 0 1280 1120" role="img" aria-labelledby="title desc">
+  <title id="title">modellgihjt · 선택적 AUTO 정책 / Selective AUTO policy</title>
+  <desc id="desc">Keep current capable execution. Route only for material value. REVIEW adds visibility; only real permission boundaries or requested approval gates pause work.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#64748b"/></marker>
     <style>
       text{font-family:'Noto Sans CJK KR','Noto Sans KR','Malgun Gothic',Arial,sans-serif;fill:#0f172a;text-anchor:middle}
-      .title{font-size:29px;font-weight:700}.sub{font-size:17px;fill:#475569}.label{font-size:19px;font-weight:600}.small{font-size:14px;fill:#475569}.note{font-size:15px;fill:#334155}
-      .box{fill:white;stroke:#cbd5e1;stroke-width:2}.edge{fill:none;stroke:#64748b;stroke-width:2;marker-end:url(#arrow)}.line{fill:none;stroke:#64748b;stroke-width:2}
+      .title{font-size:29px;font-weight:700}.sub{font-size:17px;fill:#475569}.label{font-size:19px;font-weight:600}.small{font-size:15px;fill:#475569}
+      .box{fill:white;stroke:#cbd5e1;stroke-width:2}.edge{fill:none;stroke:#64748b;stroke-width:2;marker-end:url(#arrow)}
     </style>
   </defs>
-  <rect width="1280" height="1430" fill="#f8fafc"/>
-  <text class="title" x="640" y="52">modellgihjt 모델 라우팅 아키텍처</text>
-  <text class="sub" x="640" y="82">Model routing architecture · Astra included</text>
-  <text class="note" x="640" y="112">기본 모델 없음 · 단계마다 적합도와 전체 작업량 비교 / No global default</text>
-
-  <rect class="box" x="370" y="145" width="540" height="76" rx="15"/>
-  <text class="label" x="640" y="175">요청을 의미 있는 작업 단계로 분리</text>
-  <text class="small" x="640" y="201">Split the request into meaningful phases</text>
-  <path class="edge" d="M640 221 V253"/>
-  <rect class="box" x="370" y="253" width="540" height="94" rx="15"/>
-  <text class="label" x="640" y="283">실행 환경별 모델 · 추론 강도 · 잔여 한도 확인</text>
-  <text class="small" x="640" y="310">Verify model ID, effort and quota per executor</text>
-  <text class="small" x="640" y="332">미지원 모델은 제외 / Exclude unavailable models</text>
-  <path class="edge" d="M640 347 V379"/>
-  <rect class="box" x="370" y="379" width="540" height="84" rx="15"/>
-  <text class="label" x="640" y="410">품질 · 위험 · 속도 · 전체 완료 작업량 비교</text>
-  <text class="small" x="640" y="440">Compare fit, risk and total work, including retries</text>
-
-  <path class="line" d="M640 463 V489 M172 489 H1108"/>
-  <path class="edge" d="M172 489 V515"/><path class="edge" d="M484 489 V515"/>
-  <path class="edge" d="M796 489 V515"/><path class="edge" d="M1108 489 V515"/>
-
-  <rect x="28" y="515" width="288" height="205" rx="17" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
-  <text class="label" x="172" y="548">Astra</text>
-  <text class="small" x="172" y="574">gpt-6-astra</text>
-  <text class="note" x="172" y="606">복잡한 설계 · 어려운 추론</text>
-  <text class="small" x="172" y="630">Complex design and reasoning</text>
-  <text class="note" x="172" y="661">단계별 이점이 있을 때 선택</text>
-  <text class="small" x="172" y="685">Choose for a phase-specific benefit</text>
-  <text class="small" x="172" y="707">Max / Ultra 고정 없음</text>
-
-  <rect x="340" y="515" width="288" height="205" rx="17" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
-  <text class="label" x="484" y="548">Daybreak / Sol</text>
-  <text class="note" x="484" y="584">비슷하면 Daybreak 우선</text>
-  <text class="small" x="484" y="610">Daybreak wins a suitability tie</text>
-  <text class="note" x="484" y="643">Sol은 구체적인 우위가 있을 때</text>
-  <text class="small" x="484" y="669">Sol needs a concrete advantage</text>
-  <text class="small" x="484" y="702">Astra와는 단계별 적합도 비교</text>
-
-  <rect x="652" y="515" width="288" height="205" rx="17" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
-  <text class="label" x="796" y="548">Luna-Max / Reserve</text>
-  <text class="note" x="796" y="584">Luna: 명확하고 한정된 작업</text>
-  <text class="small" x="796" y="610">Luna: clear, bounded work</text>
-  <text class="note" x="796" y="643">Reserve: 가용할 때 초간단 작업</text>
-  <text class="small" x="796" y="669">Reserve: trivial work when available</text>
-  <text class="small" x="796" y="702">잔여 ≤20%: 단순·저위험까지 확대</text>
-
-  <rect x="964" y="515" width="288" height="205" rx="17" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
-  <text class="label" x="1108" y="548">Terra</text>
-  <text class="note" x="1108" y="584">사용을 최대한 줄임</text>
-  <text class="small" x="1108" y="610">Minimize use</text>
-  <text class="note" x="1108" y="643">단계별 명시 요청 또는 측정된 우위</text>
-  <text class="small" x="1108" y="669">Explicit request or measured benefit</text>
-  <text class="small" x="1108" y="702">자동 대체 모델로 사용하지 않음</text>
-
-  <path class="line" d="M172 720 V751 H1108 V720 M484 720 V751 M796 720 V751"/>
-  <path class="edge" d="M640 751 V784"/>
-  <rect class="box" x="370" y="784" width="540" height="84" rx="15"/>
-  <text class="label" x="640" y="816">해당 단계에 충분한 모델과 추론 강도 선택</text>
-  <text class="small" x="640" y="845">Choose an adequate model and supported effort</text>
-  <path class="edge" d="M640 868 V900"/>
-  <rect x="395" y="900" width="490" height="78" rx="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text class="label" x="640" y="930">검증된 실행 조합이 있는가?</text>
-  <text class="small" x="640" y="955">Adequate executable combination verified?</text>
-  <path class="edge" d="M885 939 H948"/>
-  <text class="small" x="916" y="923">No</text>
-  <rect x="948" y="896" width="270" height="85" rx="14" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
-  <text class="label" x="1083" y="928">해당 단계 보류</text>
-  <text class="small" x="1083" y="955">Block this phase; explain why</text>
-  <path class="edge" d="M640 978 V1018"/><text class="small" x="663" y="1002">Yes</text>
-  <rect class="box" x="370" y="1018" width="540" height="78" rx="15"/>
-  <text class="label" x="640" y="1048">Model routing vN 제안</text>
-  <text class="small" x="640" y="1076">Phase · Model ID · Effort · Executor · Reason</text>
-  <path class="edge" d="M640 1096 V1128"/>
-  <rect x="420" y="1128" width="440" height="78" rx="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-  <text class="label" x="640" y="1158">사용자 승인</text>
-  <text class="small" x="640" y="1186">Approve the exact routing revision</text>
-  <path class="edge" d="M420 1167 H285 V824 H370"/>
-  <text class="small" x="270" y="1016" transform="rotate(-90 270 1016)">변경 후 다시 제안 / Revise and re-propose</text>
-  <path class="edge" d="M640 1206 V1244"/>
-  <rect x="370" y="1244" width="540" height="84" rx="15" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
-  <text class="label" x="640" y="1276">승인한 모델 ID와 추론 강도로 실행</text>
-  <text class="small" x="640" y="1304">Execute the approved model ID and effort</text>
-  <text class="note" x="640" y="1370">가용성·범위 변경 시 해당 단계만 재제안 / Re-propose affected phases when conditions change</text>
-  <text class="small" x="640" y="1397">Reserve의 20% 기준은 사용자 절약 정책 / The 20% threshold is a personal conservation rule</text>
+  <rect width="1280" height="1120" fill="#f8fafc"/>
+  <text class="title" x="640" y="54">modellgihjt · 필요한 때만 개입</text>
+  <text class="sub" x="640" y="85">Selective model policy · quiet AUTO / optional REVIEW</text>
+  <text class="small" x="640" y="115">전역 기본 모델 없음 · 현재 선택과 유용한 맥락 유지 / No global default</text>
+  <rect class="box" x="365" y="150" width="550" height="80" rx="16"/>
+  <text class="label" x="640" y="182">현재 작업과 선택한 모델</text>
+  <text class="small" x="640" y="209">Current task and user-selected model</text>
+  <path class="edge" d="M640 230 V270"/>
+  <rect x="365" y="270" width="550" height="95" rx="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text class="label" x="640" y="303">모델 선택의 의미 있는 이득이 있는가?</text>
+  <text class="small" x="640" y="331">Material delegation, quota, risk, or reasoning issue?</text>
+  <text class="small" x="640" y="353">여러 단계·서브에이전트가 있다는 이유만으로 개입하지 않음</text>
+  <path class="edge" d="M365 317 H315"/>
+  <text class="small" x="338" y="301">No</text>
+  <rect x="30" y="275" width="280" height="95" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text class="label" x="170" y="307">그대로 진행</text>
+  <text class="small" x="170" y="333">Continue with current executor</text>
+  <text class="small" x="170" y="357">표·추가 승인 없음 / No extra gate</text>
+  <path class="edge" d="M640 365 V410"/>
+  <text class="small" x="664" y="393">Yes</text>
+  <rect class="box" x="365" y="410" width="550" height="90" rx="16"/>
+  <text class="label" x="640" y="442">해당 결정만 검토 · 개인 선호 적용</text>
+  <text class="small" x="640" y="468">Check fit, actual executor support, and total work</text>
+  <text class="small" x="640" y="488">인계·재시도·검증 포함 / Include handoff and retry costs</text>
+  <path class="edge" d="M640 500 V545"/>
+  <rect x="365" y="545" width="550" height="90" rx="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text class="label" x="640" y="579">새 권한 또는 사용자가 요청한 승인 절차?</text>
+  <text class="small" x="640" y="608">New permission boundary or user-requested gate?</text>
+  <path class="edge" d="M915 590 H962"/>
+  <text class="small" x="938" y="574">Yes</text>
+  <rect x="968" y="545" width="280" height="100" rx="16" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text class="label" x="1108" y="578">해당 작업만 확인</text>
+  <text class="small" x="1108" y="605">Ask for the affected action</text>
+  <text class="small" x="1108" y="630">비용·공급자·기밀·미승인 Terra 등</text>
+  <path class="edge" d="M640 635 V685"/>
+  <text class="small" x="664" y="666">No</text>
+  <rect x="365" y="685" width="550" height="90" rx="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text class="label" x="640" y="720">허용된 작업을 자율적으로 계속</text>
+  <text class="small" x="640" y="747">Continue authorized work; explain material rerouting</text>
+  <rect class="box" x="50" y="820" width="1180" height="100" rx="16"/>
+  <text class="label" x="640" y="854">REVIEW: 요청한 결정만 표시 / Show relevant decisions on request</text>
+  <text class="small" x="640" y="884">계획만 요청하면 구현하지 않음 · 승인 대기는 요청 또는 실제 권한에 따름</text>
+  <text class="small" x="640" y="906">A routing-only request does not authorize implementation or spawning</text>
+  <text class="small" x="640" y="966">Daybreak / Sol: 비슷하면 Daybreak · Luna: 지원 시 Max · Terra: 최소화</text>
+  <text class="small" x="640" y="995">Reserve: 초간단·저위험 / 잔여 ≤20%이면 단순·저위험까지 · 위험 판단에는 제외</text>
+  <text class="small" x="640" y="1040">상주 감시·모델 전환 엔진이 아닌 지침 / Guidance, not a background monitor</text>
+  <text class="small" x="640" y="1068">기존 권한과 검증 범위 유지 / Preserve existing permissions and verification scope</text>
 </svg>

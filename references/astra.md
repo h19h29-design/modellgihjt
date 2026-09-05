@@ -1,46 +1,47 @@
-# Astra selection
+# Astra in selective AUTO routing
 
-Read this reference only when considering `gpt-6-astra`.
+Read when deciding whether to change Astra's role, not on every Astra task.
+These are personal routing heuristics, not benchmark guarantees.
 
-## Decide by the phase
+## Preserve useful autonomy
 
-Treat these as routing heuristics, not benchmark guarantees or a mandatory
-model ladder:
+When the user has selected Astra and it is progressing adequately, keep the
+current thread and its context. No model table, pre-spawn review, or approval is
+needed merely because Astra is active. Let it handle a small edit directly.
+For substantial independent work, consider delegation only when the expected
+benefit exceeds instructions, context transfer, retries, and integration.
+The same fast path applies to any adequate current model, not just Astra.
 
-| Situation | Routing decision |
+| Situation | Response |
 |---|---|
-| Ambiguous architecture with interacting constraints across several subsystems | Consider Astra directly and identify the reasoning benefit. Do not make another model fail first. |
-| Difficult diagnosis or a consequential review spanning code, data, and business rules | Compare Astra with the other adequate available candidates; select it when its expected benefit justifies the total completion work. |
-| Repeated attempts have left a specific reasoning problem unresolved | Check the evidence and failure cause, then propose Astra for that bottleneck if it is a better fit. Do not restart the entire task. |
-| Clear implementation, focused tests, routine documentation | Keep Luna-Max and other efficient adequate candidates in contention; complexity elsewhere does not make this phase an Astra task. |
-| Trivial work, or simple low-risk work with at most 20% weekly quota left | Preserve the existing Reserve eligibility and preference. |
-| Astra is unavailable, its effort is unverified, or required access/data/tools are missing | Do not claim Astra can execute or repair the missing prerequisite. Compare verified adequate alternatives and disclose the actual blocker. |
+| One label, small fix, or coherent coupled change | Keep current capable execution; do not manufacture a handoff. |
+| Complex architecture or difficult cross-module reasoning | Consider Astra immediately when available; no requirement to fail on a smaller model first. |
+| Independent, clearly specified implementation or tests | Compare suitable workers, including Luna-Max, only when delegation adds net value. |
+| Repeated reasoning failures | Reassess only the bottleneck; retain useful work and evidence. |
+| Missing access, data, or tools | Address the missing prerequisite; a stronger model does not supply it. |
+| Current Astra is adequate but routing metadata is unavailable | Continue current authorized work; do not block to build a routing table. |
 
-Neither Astra nor Daybreak is a universal default. The Daybreak-over-Sol
-tie-break still applies when those two are similarly suitable. Astra versus
-Daybreak is decided separately on task fit, quality, risk, and expected total
-work. Keep Terra's exceptional-use condition unchanged.
+## Preserve model and effort boundaries
 
-## Verify the executable combination
+There is no global default or fixed Astra-versus-Daybreak ranking. The
+Daybreak-over-Sol suitability tie-break still applies when comparing those two.
+Do not impose Luna's Max preference on Astra or require Astra to review every
+worker result. Choose the lowest adequate supported effort when a change is
+needed, while respecting user-pinned settings.
 
-- Use the exact identifier `gpt-6-astra` only when the intended executor exposes
-  it. Do not invent an `astra-latest`, `astra-pro`, or account entitlement.
-- Select the lowest adequate effort supported by that executor. Explain higher
-  effort using the unresolved constraints or risk, not the model's name.
-- Do not inherit Luna-Max or apply a blanket Astra-Max/Ultra setting. An effort
-  listed for an API endpoint does not establish support in a Codex host, and
-  a host-only option does not establish API support.
-- Record the exact Model ID, Effort, Executor, and benefit in the routing row.
-  Replacing an approved model with Astra still requires a valid revised route
-  and approval under the main routing contract.
+Use `gpt-6-astra` only when the intended executor actually exposes it. Verify
+model and effort using the host's controls and configuration. A custom agent
+configuration may override spawn values; verified inheritance is also acceptable.
+A proposed row does not change the active model. Do not invent aliases, effort
+levels, or account access, and do not equate API prices with subscription quota.
 
-## Source boundary
+In AUTO, an authorized unpinned change needs no new routing approval. Briefly
+explain material rerouting. Honor a user-requested approval gate, new cost/data
+boundaries, and existing side-effect permissions. In REVIEW, distinguish a
+proposed route from observed execution.
 
-Checked on 2026-09-05: the [official Astra model page](https://developers.openai.com/api/docs/models/gpt-6-astra)
-identifies `gpt-6-astra` for demanding reasoning and end-to-end work; the
-[Codex model guide](https://learn.chatgpt.com/docs/models) lists the same
-identifier. These pages establish model identity and general intended use,
-not a measured advantage on this user's project or access in every account.
-Recheck current executor support before proposing a route. Do not equate API
-token prices with ChatGPT/Codex weekly quota weights or promise universal
-token savings.
+## Host reference
+
+The [official subagent configuration guide](https://developers.openai.com/codex/subagents/)
+describes model selection, configuration precedence, and host controls. Check the
+active executor rather than treating a documentation listing as account access.

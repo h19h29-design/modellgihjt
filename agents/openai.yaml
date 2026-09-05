@@ -1,7 +1,7 @@
 interface:
   display_name: "modellgihjt"
-  short_description: "Route available models per phase, including Astra"
-  default_prompt: "Use $modellgihjt to compare available models, including Astra, per phase and propose an efficient route with no global default for my approval."
+  short_description: "Selective model guidance; quiet AUTO, optional REVIEW"
+  default_prompt: "Use $modellgihjt in AUTO mode: preserve my current model and continue authorized work; consider routing only when it has material value."
   icon_small: "./assets/icon.svg"
   icon_large: "./assets/icon.svg"
 policy:
